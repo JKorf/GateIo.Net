@@ -18,15 +18,15 @@ namespace GateIo.Net.Objects.Models
         public long Id { get; set; }
 
         /// <summary>
-        /// ["<c>current</c>"] The timestamp the book was requested
+        /// ["<c>current_us</c>"] The timestamp the book was requested
         /// </summary>
-        [JsonPropertyName("current")]
+        [JsonPropertyName("current_us")]
         public DateTime Timestamp { get; set; }
 
         /// <summary>
-        /// ["<c>update</c>"] The timestamp the book was last updated
+        /// ["<c>update_us</c>"] The timestamp the book was last updated
         /// </summary>
-        [JsonPropertyName("update")]
+        [JsonPropertyName("update_us")]
         public DateTime UpdateTime { get; set; }
 
         /// <summary>

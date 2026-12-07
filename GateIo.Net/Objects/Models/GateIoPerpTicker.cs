@@ -1,4 +1,5 @@
 using CryptoExchange.Net.Converters.SystemTextJson;
+using System;
 using System.Text.Json.Serialization;
 
 namespace GateIo.Net.Objects.Models
@@ -119,5 +120,10 @@ namespace GateIo.Net.Objects.Models
         /// </summary>
         [JsonPropertyName("quanto_multiplier")]
         public decimal? QuantoMultiplier { get; set; }
+        /// <summary>
+        /// ["<c>cur_time</c>"] Current time
+        /// </summary>
+        [JsonPropertyName("cur_time")]
+        public DateTime? CurrentTime { get; set; }
     }
 }

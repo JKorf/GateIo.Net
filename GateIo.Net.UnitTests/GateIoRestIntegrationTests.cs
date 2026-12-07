@@ -159,7 +159,11 @@ namespace GateIo.Net.UnitTests
             await RunAndCheckResult(client => client.PerpetualFuturesApi.ExchangeData.GetServerTimeAsync(default), false);
             await RunAndCheckResult(warnings, client => client.PerpetualFuturesApi.ExchangeData.GetContractsAsync("usdt", default), false);
             await RunAndCheckResult(warnings, client => client.PerpetualFuturesApi.ExchangeData.GetContractAsync("usdt", "ETH_USDT", default), false);
-            await RunAndCheckResult(warnings, client => client.PerpetualFuturesApi.ExchangeData.GetOrderBookAsync("usdt", "ETH_USDT", default, default, default), false);
+            await RunAndCheckResult(warnings, client => client.PerpetualFuturesApi.ExchangeData.GetOrderBookAsync("usdt", "ETH_USDT", default, default, default), false, ignoreProperties: [
+                // Timestamps replaced by update_us and current_us
+                "update",
+                "current"
+                ]);
             await RunAndCheckResult(warnings, client => client.PerpetualFuturesApi.ExchangeData.GetTradesAsync("usdt", "ETH_USDT", default, default, default, default, default, default), false, ignoreProperties: ["create_time_ms"]);
             await RunAndCheckResult(warnings, client => client.PerpetualFuturesApi.ExchangeData.GetKlinesAsync("usdt", "ETH_USDT", GateIo.Net.Enums.KlineInterval.OneDay, default, default, default, default), false);
             await RunAndCheckResult(warnings, client => client.PerpetualFuturesApi.ExchangeData.GetIndexKlinesAsync("usdt", "ETH_USDT", GateIo.Net.Enums.KlineInterval.FiveMinutes, default, default, default, default), false);
