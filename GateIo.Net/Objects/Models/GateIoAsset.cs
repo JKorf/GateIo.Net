@@ -71,9 +71,32 @@ namespace GateIo.Net.Objects.Models
         [JsonPropertyName("market_cap")]
         public decimal? MarketCap { get; set; }
         /// <summary>
-        /// Categories
+        /// ["<c>category</c>"] Categories
         /// </summary>
         [JsonPropertyName("category")]
         public AssetCategory[] Categories { get; set; } = [];
+
+        /// <summary>
+        /// ["<c>tokenized_security_info</c>"] Tokenized security information
+        /// </summary>
+        [JsonPropertyName("tokenized_security_info")]
+        public GateIoTokenizedSecurityInfo? TokenizedSecurityInfo { get; set; }
+    }
+
+    /// <summary>
+    /// Token info
+    /// </summary>
+    public record GateIoTokenizedSecurityInfo
+    {
+        /// <summary>
+        /// ["<c>underlying</c>"] Underlying stock
+        /// </summary>
+        [JsonPropertyName("underlying")]
+        public string Underlying { get; set; }
+        /// <summary>
+        /// ["<c>current_multiplier</c>"] Multiplier
+        /// </summary>
+        [JsonPropertyName("current_multiplier")]
+        public decimal? Multiplier { get; set; }
     }
 }
