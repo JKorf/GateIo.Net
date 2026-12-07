@@ -33,7 +33,8 @@ namespace GateIo.Net.Interfaces.Clients.SpotApi
         ISubscribeUserTradesSocket,
         ISubscribeSpotOrdersSocket,
         IPlaceSpotOrderSocket,
-        ICancelSpotOrderSocket
+        ICancelSpotOrderSocket,
+        ISubscribeIncrementalOrderBookSocket
     {
     }
 }

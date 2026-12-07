@@ -35,7 +35,8 @@ namespace GateIo.Net.Interfaces.Clients.PerpetualFuturesApi
         ISubscribeUserTradesSocket,
         ISubscribePositionsSocket,
         IPlaceFuturesOrderSocket,
-        ICancelFuturesOrderSocket
+        ICancelFuturesOrderSocket,
+        ISubscribeIncrementalOrderBookSocket
     {
     }
 }

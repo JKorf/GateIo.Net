@@ -47,7 +47,8 @@ namespace GateIo.Net.Clients.FuturesApi
                 SubscribeUserTradeOptions,
                 SubscribePositionOptions,
                 PlaceFuturesOrderOptions,
-                CancelFuturesOrderOptions
+                CancelFuturesOrderOptions,
+                SubscribeIncrementalOrderBookOptions
                 );
         }
 

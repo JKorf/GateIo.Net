@@ -36,7 +36,7 @@ namespace GateIo.Net.Clients.FuturesApi
             var result = await _api.ExchangeData.GetOrderBookAsync(
                 ExchangeParameters.GetValue<string>(request.ExchangeParameters, Exchange, "SettleAsset")!,
                 request.Symbol!.GetSymbol(FormatSymbol),
-                depth: request.Limit,
+                depth: request.Limit ?? 300,
                 ct: ct).ConfigureAwait(false);
             if (!result.Success)
                 return HttpResult.Fail<SharedOrderBook>(result);

@@ -45,7 +45,8 @@ namespace GateIo.Net.Clients.SpotApi
                 SubscribeSpotOrderOptions,
                 SubscribeUserTradeOptions,
                 PlaceSpotOrderOptions,
-                CancelSpotOrderOptions
+                CancelSpotOrderOptions,
+                SubscribeIncrementalOrderBookOptions
                 );
         }
 
