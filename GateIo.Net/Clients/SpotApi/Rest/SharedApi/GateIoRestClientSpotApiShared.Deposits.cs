@@ -102,7 +102,7 @@ namespace GateIo.Net.Clients.SpotApi
         {
             if (status == WithdrawalStatus.Done || status == WithdrawalStatus.Final || status == WithdrawalStatus.Credited)
                 return SharedTransferStatus.Completed;
-            if (status == WithdrawalStatus.Blocked || status == WithdrawalStatus.Invalid || status == WithdrawalStatus.FailedConfirmation || status == WithdrawalStatus.Canceled)
+            if (status == WithdrawalStatus.Blocked || status == WithdrawalStatus.Invalid || status == WithdrawalStatus.FailedConfirmation || status == WithdrawalStatus.Canceled || status == WithdrawalStatus.Rejected)
                 return SharedTransferStatus.Failed;
             if (status == WithdrawalStatus.Processing
                 || status == WithdrawalStatus.Verifying
@@ -113,7 +113,10 @@ namespace GateIo.Net.Clients.SpotApi
                 || status == WithdrawalStatus.PendingApproval
                 || status == WithdrawalStatus.Pending
                 || status == WithdrawalStatus.GateCode
-                || status == WithdrawalStatus.Review)
+                || status == WithdrawalStatus.Review
+                || status == WithdrawalStatus.Locked
+                || status == WithdrawalStatus.CancelPending
+                || status == WithdrawalStatus.FacialVerification)
             {
                 return SharedTransferStatus.InProgress;
             }

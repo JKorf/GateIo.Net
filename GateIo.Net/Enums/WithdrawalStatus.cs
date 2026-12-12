@@ -94,6 +94,26 @@ namespace GateIo.Net.Enums
         /// ["<c>FINAL</c>"] Funds added to spot account
         /// </summary>
         [Map("FINAL")]
-        Final
+        Final,
+        /// <summary>
+        /// ["<c>LOCKED</c>"] Wallet-side order locked
+        /// </summary>
+        [Map("LOCKED")]
+        Locked,
+        /// <summary>
+        /// ["<c>CANCELPEND</c>"] Withdrawal cancellation pending
+        /// </summary>
+        [Map("CANCELPEND")]
+        CancelPending,
+        /// <summary>
+        /// ["<c>FVERIFY</c>"] Facial verification in progress
+        /// </summary>
+        [Map("FVERIFY")]
+        FacialVerification,
+        /// <summary>
+        /// ["<c>REJECT</c>"] Rejected
+        /// </summary>
+        [Map("REJECT")]
+        Rejected
     }
 }
