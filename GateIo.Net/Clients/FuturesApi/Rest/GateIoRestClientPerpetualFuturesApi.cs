@@ -26,7 +26,7 @@ namespace GateIo.Net.Clients.FuturesApi
     internal partial class GateIoRestClientPerpetualFuturesApi : RestApiClient<GateIoEnvironment, GateIoAuthenticationProvider, GateIoCredentials>, IGateIoRestClientPerpetualFuturesApi
     {
         #region fields 
-        private readonly GateIoRestClientPerpetualFuturesSharedApi _sharedApi;
+        private readonly Lazy<GateIoRestClientPerpetualFuturesSharedApi> _sharedApi;
 
         internal new GateIoRestOptions ClientOptions => (GateIoRestOptions)base.ClientOptions;
         protected override ErrorMapping ErrorMapping => GateIoErrors.RestErrors;
@@ -58,7 +58,7 @@ namespace GateIo.Net.Clients.FuturesApi
             ExchangeData = new GateIoRestClientPerpetualFuturesApiExchangeData(_logger, this);
             Trading = new GateIoRestClientPerpetualFuturesApiTrading(_logger, this);
 
-            _sharedApi = new GateIoRestClientPerpetualFuturesSharedApi(this);
+            _sharedApi = new(() => new GateIoRestClientPerpetualFuturesSharedApi(this));
 
             ParameterPositions[HttpMethod.Delete] = HttpMethodParameterPosition.InUri;
 
@@ -70,8 +70,8 @@ namespace GateIo.Net.Clients.FuturesApi
         /// <inheritdoc />
         protected override IMessageSerializer CreateSerializer() => new SystemTextJsonMessageSerializer(SerializerOptions.WithConverters(GateIoExchange._serializerContext));
 
-        public IGateIoRestClientPerpetualFuturesApiShared SharedClient => _sharedApi;
-        public IGateIoRestClientPerpetualFuturesSharedApi SharedApi => _sharedApi;
+        public IGateIoRestClientPerpetualFuturesApiShared SharedClient => _sharedApi.Value;
+        public IGateIoRestClientPerpetualFuturesSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         protected override GateIoAuthenticationProvider CreateAuthenticationProvider(GateIoCredentials credentials)

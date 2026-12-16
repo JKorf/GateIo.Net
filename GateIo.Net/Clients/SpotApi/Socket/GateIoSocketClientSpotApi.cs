@@ -35,7 +35,7 @@ namespace GateIo.Net.Clients.SpotApi
     internal partial class GateIoSocketClientSpotApi : SocketApiClient<GateIoEnvironment, GateIoAuthenticationProvider, GateIoCredentials>, IGateIoSocketClientSpotApi
     {
         #region fields
-        private readonly GateIoSocketClientSpotSharedApi _sharedApi;
+        private readonly Lazy<GateIoSocketClientSpotSharedApi> _sharedApi;
 
         private readonly bool _demoTrading;
 
@@ -54,7 +54,7 @@ namespace GateIo.Net.Clients.SpotApi
         {
             _demoTrading = options.Environment.Name == TradeEnvironmentNames.Testnet;
 
-            _sharedApi = new GateIoSocketClientSpotSharedApi(this);
+            _sharedApi = new(() => new GateIoSocketClientSpotSharedApi(this));
 
             SetDedicatedConnection($"{BaseAddress.AppendPath(GetSocketPath())}/", true);
 
@@ -83,8 +83,8 @@ namespace GateIo.Net.Clients.SpotApi
         protected override GateIoAuthenticationProvider CreateAuthenticationProvider(GateIoCredentials credentials)
             => new GateIoAuthenticationProvider(credentials);
 
-        public IGateIoSocketClientSpotApiShared SharedClient => _sharedApi;
-        public IGateIoSocketClientSpotSharedApi SharedApi => _sharedApi;
+        public IGateIoSocketClientSpotApiShared SharedClient => _sharedApi.Value;
+        public IGateIoSocketClientSpotSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         public async Task<WebSocketResult<UpdateSubscription>> SubscribeToTradeUpdatesAsync(string symbol, Action<DataEvent<GateIoTradeUpdate>> onMessage, CancellationToken ct = default)

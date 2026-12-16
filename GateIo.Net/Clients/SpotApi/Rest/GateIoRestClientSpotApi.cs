@@ -25,7 +25,7 @@ namespace GateIo.Net.Clients.SpotApi
     internal partial class GateIoRestClientSpotApi : RestApiClient<GateIoEnvironment, GateIoAuthenticationProvider, GateIoCredentials>, IGateIoRestClientSpotApi
     {
         #region fields 
-        private readonly GateIoRestClientSpotSharedApi _sharedApi;
+        private readonly Lazy<GateIoRestClientSpotSharedApi> _sharedApi;
 
         protected override IRestMessageHandler MessageHandler { get; } = new GateIoRestMessageHandler(GateIoErrors.RestErrors);
         internal new GateIoRestOptions ClientOptions => (GateIoRestOptions)base.ClientOptions;
@@ -51,7 +51,7 @@ namespace GateIo.Net.Clients.SpotApi
             ExchangeData = new GateIoRestClientSpotApiExchangeData(_logger, this);
             Trading = new GateIoRestClientSpotApiTrading(_logger, this);
 
-            _sharedApi = new GateIoRestClientSpotSharedApi(this);
+            _sharedApi = new(() => new GateIoRestClientSpotSharedApi(this));
 
             ParameterPositions[HttpMethod.Delete] = HttpMethodParameterPosition.InUri;
         }
@@ -87,7 +87,7 @@ namespace GateIo.Net.Clients.SpotApi
         public override string FormatSymbol(string baseAsset, string quoteAsset, TradingMode tradingMode, DateTime? deliverTime = null)
                 => GateIoExchange.FormatSymbol(baseAsset, quoteAsset, tradingMode, deliverTime);
 
-        public IGateIoRestClientSpotApiShared SharedClient => _sharedApi;
-        public IGateIoRestClientSpotSharedApi SharedApi => _sharedApi;
+        public IGateIoRestClientSpotApiShared SharedClient => _sharedApi.Value;
+        public IGateIoRestClientSpotSharedApi SharedApi => _sharedApi.Value;
     }
 }

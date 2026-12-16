@@ -36,7 +36,7 @@ namespace GateIo.Net.Clients.FuturesApi
     internal partial class GateIoSocketClientPerpetualFuturesApi : SocketApiClient<GateIoEnvironment, GateIoAuthenticationProvider, GateIoCredentials>, IGateIoSocketClientPerpetualFuturesApi
     {
         #region fields
-        private readonly GateIoSocketClientPerpetualFuturesSharedApi _sharedApi;
+        private readonly Lazy<GateIoSocketClientPerpetualFuturesSharedApi> _sharedApi;
 
         private readonly bool _demoTrading;
 
@@ -53,7 +53,7 @@ namespace GateIo.Net.Clients.FuturesApi
         {
             _demoTrading = options.Environment.Name == TradeEnvironmentNames.Testnet;
 
-            _sharedApi = new GateIoSocketClientPerpetualFuturesSharedApi(this);
+            _sharedApi = new(() => new GateIoSocketClientPerpetualFuturesSharedApi(this));
 
             RegisterPeriodicQuery(
                 "Ping",
@@ -76,8 +76,8 @@ namespace GateIo.Net.Clients.FuturesApi
 
         public override ISocketMessageHandler CreateMessageConverter(WebSocketMessageType messageType) => new GateIoSocketFuturesMessageHandler();
 
-        public IGateIoSocketClientPerpetualFuturesApiShared SharedClient => _sharedApi;
-        public IGateIoSocketClientPerpetualFuturesSharedApi SharedApi => _sharedApi;
+        public IGateIoSocketClientPerpetualFuturesApiShared SharedClient => _sharedApi.Value;
+        public IGateIoSocketClientPerpetualFuturesSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         protected override GateIoAuthenticationProvider CreateAuthenticationProvider(GateIoCredentials credentials)
