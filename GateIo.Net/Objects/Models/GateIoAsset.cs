@@ -92,11 +92,21 @@ namespace GateIo.Net.Objects.Models
         /// ["<c>underlying</c>"] Underlying stock
         /// </summary>
         [JsonPropertyName("underlying")]
-        public string Underlying { get; set; }
+        public string Underlying { get; set; } = string.Empty;
         /// <summary>
         /// ["<c>current_multiplier</c>"] Multiplier
         /// </summary>
         [JsonPropertyName("current_multiplier")]
         public decimal? Multiplier { get; set; }
+        /// <summary>
+        /// ["<c>isin</c>"] Isin code
+        /// </summary>
+        [JsonPropertyName("isin")]
+        public string? Isin { get; set; }
+        /// <summary>
+        /// ["<c>token_isin</c>"] Token Isin code
+        /// </summary>
+        [JsonPropertyName("token_isin")]
+        public string? TokenIsin { get; set; }
     }
 }
