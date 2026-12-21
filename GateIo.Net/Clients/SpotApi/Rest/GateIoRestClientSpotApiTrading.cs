@@ -185,7 +185,8 @@ namespace GateIo.Net.Clients.SpotApi
             var parameters = new Parameters(GateIoExchange._parameterSerializationSettings);
             parameters.Add("currency_pair", symbol);
             parameters.Add("account", accountType);
-            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "/api/v4/spot/orders/" + (orderId?.ToString() ?? clientOrderId), GateIoExchange.RateLimiter.RestSpotOther, 1, true);
+            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "/api/v4/spot/orders/" + (orderId?.ToString() ?? clientOrderId), 
+                GateIoExchange.RateLimiter.RestSpotOther, 1, true, cacheDefinition: false);
             return await _baseClient.SendAsync<GateIoOrder>(request, parameters, ct).ConfigureAwait(false);
         }
 
@@ -306,7 +307,8 @@ namespace GateIo.Net.Clients.SpotApi
             var parameters = new Parameters(GateIoExchange._parameterSerializationSettings);
             parameters.Add("currency_pair", symbol);
             parameters.Add("account", accountType);
-            var request = _definitions.GetOrCreate(HttpMethod.Delete, _baseClient.BaseAddress, "/api/v4/spot/orders/" + id, GateIoExchange.RateLimiter.RestSpotOrderCancelation, 1, true);
+            var request = _definitions.GetOrCreate(HttpMethod.Delete, _baseClient.BaseAddress, "/api/v4/spot/orders/" + id, 
+                GateIoExchange.RateLimiter.RestSpotOrderCancelation, 1, true, cacheDefinition: false);
             var result = await _baseClient.SendAsync<GateIoOrder>(request, parameters, ct).ConfigureAwait(false);
             return result;
         }
