@@ -3,6 +3,7 @@ using CryptoExchange.Net.Clients;
 using CryptoExchange.Net.Converters.SystemTextJson;
 using CryptoExchange.Net.Interfaces.Clients;
 using CryptoExchange.Net.Objects;
+using CryptoExchange.Net.SharedApis;
 using CryptoExchange.Net.Testing;
 using GateIo.Net.Clients;
 using GateIo.Net.Clients.SpotApi;
@@ -215,6 +216,14 @@ namespace GateIo.Net.UnitTests
             var unsupported = TestHelpers.ValidateUnsupportedCapabilities(new GateIoSocketClient().PerpetualFuturesApi.SharedApi);
 
             Assert.That(unsupported, Is.Empty);
+        }
+
+        [TestCase("XNO", "NANO")]
+        public void TestAssetAliases(string commonName, string exchangeName)
+        {
+            Assert.That(GateIoExchange.AssetAliases.CommonToExchangeName(commonName), Is.EqualTo(exchangeName));
+            Assert.That(GateIoExchange.AssetAliases.ExchangeToCommonName(exchangeName), Is.EqualTo(commonName));
+            Assert.That(GateIoExchange.FormatSymbol(commonName, "USDT", TradingMode.Spot), Is.EqualTo(exchangeName + "_USDT"));
         }
     }
 }

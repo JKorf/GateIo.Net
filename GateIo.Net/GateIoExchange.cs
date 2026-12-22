@@ -72,6 +72,8 @@ namespace GateIo.Net
         public static AssetAliasConfiguration AssetAliases { get; } = new AssetAliasConfiguration
         {
             Aliases = [
+                new AssetAlias("NANO", "XNO"),
+
                 new AssetAlias("USDT", SharedSymbol.UsdOrStable.ToUpperInvariant(), AliasType.OnlyToExchange)
             ]
         };
