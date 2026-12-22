@@ -224,6 +224,8 @@ namespace GateIo.Net.UnitTests
             Assert.That(GateIoExchange.AssetAliases.CommonToExchangeName(commonName), Is.EqualTo(exchangeName));
             Assert.That(GateIoExchange.AssetAliases.ExchangeToCommonName(exchangeName), Is.EqualTo(commonName));
             Assert.That(GateIoExchange.FormatSymbol(commonName, "USDT", TradingMode.Spot), Is.EqualTo(exchangeName + "_USDT"));
+            // Perpetual contracts keep the common name (Gate lists the Nano perpetual as XNO_USDT)
+            Assert.That(GateIoExchange.FormatSymbol(commonName, "USDT", TradingMode.PerpetualLinear), Is.EqualTo(commonName + "_USDT"));
         }
     }
 }
