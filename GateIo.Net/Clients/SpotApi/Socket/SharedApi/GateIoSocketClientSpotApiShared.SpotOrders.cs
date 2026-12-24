@@ -38,7 +38,7 @@ namespace GateIo.Net.Clients.SpotApi
                         GetOrderStatus(x),
                         x.CreateTime)
                     {
-                        ClientOrderId = x.Text?.StartsWith("t-") == true ? x.Text.Replace("t-", "") : x.Text,
+                        ClientOrderId = x.Text,
                         OrderQuantity = new SharedOrderQuantity(x.OrderType == Enums.OrderType.Market && x.Side == Enums.OrderSide.Buy ? null : x.Quantity, x.OrderType == Enums.OrderType.Market && x.Side == Enums.OrderSide.Buy ? x.Quantity : null),
                         QuantityFilled = new SharedOrderQuantity(x.OrderType == Enums.OrderType.Market && x.Side == Enums.OrderSide.Buy ? null : x.Quantity - x.QuantityRemaining, x.QuoteQuantityFilled),
                         UpdateTime = x.UpdateTime,
@@ -141,7 +141,7 @@ namespace GateIo.Net.Clients.SpotApi
             string? clientOrderId = null;
 
             if (!long.TryParse(request.OrderId, out var orderId))
-                clientOrderId = $"t-{request.OrderId}";
+                clientOrderId = request.OrderId.StartsWith("t-") ? request.OrderId : $"t-{request.OrderId}";
 
             var order = await _api.CancelOrderAsync(request.Symbol!.GetSymbol(FormatSymbol), orderId == 0 ? null : orderId, clientOrderId).ConfigureAwait(false);
             if (!order.Success)

@@ -88,7 +88,7 @@ namespace GateIo.Net.Clients.SpotApi
                 ParseOrderStatus(orders.Data.Status, orders.Data.FinishType),
                 orders.Data.CreateTime)
             {
-                ClientOrderId = orders.Data.Text?.StartsWith("t-") == true ? orders.Data.Text.Replace("t-", "") : orders.Data.Text,
+                ClientOrderId = orders.Data.Text,
                 OrderPrice = orders.Data.Price == 0 ? null : orders.Data.Price,
                 OrderQuantity = new SharedOrderQuantity(orders.Data.Type == OrderType.Market && orders.Data.Side == OrderSide.Buy ? null : orders.Data.Quantity, orders.Data.Type == OrderType.Market && orders.Data.Side == OrderSide.Buy ? orders.Data.Quantity : null),
                 QuantityFilled = new SharedOrderQuantity(orders.Data.QuantityFilled, orders.Data.QuoteQuantityFilled),
@@ -140,7 +140,7 @@ namespace GateIo.Net.Clients.SpotApi
                 ParseOrderStatus(x.Status, x.FinishType),
                 x.CreateTime)
             {
-                ClientOrderId = x.Text?.StartsWith("t-") == true ? x.Text.Replace("t-", "") : x.Text,
+                ClientOrderId = x.Text,
                 OrderPrice = x.Price == 0 ? null : x.Price,
                 OrderQuantity = new SharedOrderQuantity(x.Type == OrderType.Market && x.Side == OrderSide.Buy ? null : x.Quantity, x.Type == OrderType.Market && x.Side == OrderSide.Buy ? x.Quantity : null),
                 QuantityFilled = new SharedOrderQuantity(x.QuantityFilled, x.QuoteQuantityFilled),
@@ -202,7 +202,7 @@ namespace GateIo.Net.Clients.SpotApi
                         ParseOrderStatus(x.Status, x.FinishType),
                         x.CreateTime)
                     {
-                        ClientOrderId = x.Text?.StartsWith("t-") == true ? x.Text.Replace("t-", "") : x.Text,
+                        ClientOrderId = x.Text,
                         OrderPrice = x.Price == 0 ? null : x.Price,
                         OrderQuantity = new SharedOrderQuantity(x.Type == OrderType.Market && x.Side == OrderSide.Buy ? null : x.Quantity, x.Type == OrderType.Market && x.Side == OrderSide.Buy ? x.Quantity : null),
                         QuantityFilled = new SharedOrderQuantity(x.QuantityFilled, x.QuoteQuantityFilled),
@@ -331,7 +331,7 @@ namespace GateIo.Net.Clients.SpotApi
             string? clientOrderId = null;
 
             if (!long.TryParse(request.OrderId, out var orderId))
-                clientOrderId = $"t-{request.OrderId}";
+                clientOrderId = request.OrderId.StartsWith("t-") ? request.OrderId : $"t-{request.OrderId}";
 
             var order = await _api.Trading.CancelOrderAsync(request.Symbol!.GetSymbol(FormatSymbol), orderId == 0 ? null : orderId, clientOrderId).ConfigureAwait(false);
             if (!order.Success)
@@ -421,7 +421,7 @@ namespace GateIo.Net.Clients.SpotApi
                 ParseOrderStatus(orders.Data.Status, orders.Data.FinishType),
                 orders.Data.CreateTime)
             {
-                ClientOrderId = orders.Data.Text?.StartsWith("t-") == true ? orders.Data.Text.Replace("t-", "") : orders.Data.Text,
+                ClientOrderId = orders.Data.Text,
                 OrderPrice = orders.Data.Price == 0 ? null : orders.Data.Price,
                 OrderQuantity = new SharedOrderQuantity(orders.Data.Type == OrderType.Market && orders.Data.Side == OrderSide.Buy ? null : orders.Data.Quantity, orders.Data.Type == OrderType.Market && orders.Data.Side == OrderSide.Buy ? orders.Data.Quantity : null),
                 QuantityFilled = new SharedOrderQuantity(orders.Data.QuantityFilled, orders.Data.QuoteQuantityFilled),
