@@ -16,6 +16,12 @@ namespace GateIo.Net.Objects.Models
         /// </summary>
         [JsonPropertyName("id")]
         public long Id { get; set; }
+        [JsonInclude, JsonPropertyName("trade_id")]
+        internal long TradeId
+        {
+            get => Id;
+            set => Id = value;
+        }
         /// <summary>
         /// ["<c>contract</c>"] Contract
         /// </summary>

@@ -3,7 +3,7 @@ GET
 true
 [
   {
-    "id": 121234231,
+    "trade_id": "121234231",
     "create_time": 1514764800.123,
     "contract": "BTC_USDT",
     "order_id": "21893289839",
