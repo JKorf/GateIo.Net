@@ -91,7 +91,8 @@ namespace GateIo.Net
             baseAsset = AssetAliases.CommonToExchangeName(baseAsset.ToUpperInvariant());
             quoteAsset = AssetAliases.CommonToExchangeName(quoteAsset.ToUpperInvariant());
 
-            // Gate spot still lists Nano as NANO, but its USDT perpetual contract is XNO_USDT
+            // Gate spot lists Nano as NANO (NANO_USDT). Its USDT perpetual was named XNO_USDT
+            // (delisted 2026-11-17), so non-spot modes keep the XNO name
             if (tradingMode != TradingMode.Spot && baseAsset == "NANO")
                 baseAsset = "XNO";
 
